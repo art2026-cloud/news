@@ -214,75 +214,54 @@
         <!-- 中間影像區 (動態縮放核心) -->
         <main class="flex-1 min-h-0 w-full px-4 md:px-6 z-10 flex flex-col md:flex-row gap-4">
             
-            <!-- 左側：副訊號與文字區 (交換後，現在佔據 70%) -->
-            <div class="flex-[7] min-w-0 flex flex-col gap-4">
+            <!-- 現場觀眾 Webcam (主畫面) -->
+            <div class="flex-[3] xl:flex-[4] min-h-0 relative glass-panel p-1 rounded-sm overflow-hidden shadow-[0_0_20px_rgba(255,0,60,0.15)] border border-[#ff003c]/40 glitch-effect" style="animation-delay: 1.5s;">
                 
-                <!-- 現場觀眾 Webcam -->
-                <div class="flex-[2] min-h-0 relative glass-panel p-1 rounded-sm overflow-hidden shadow-[0_0_20px_rgba(255,0,60,0.15)] border border-[#ff003c]/40 glitch-effect" style="animation-delay: 1.5s;">
-                    
-                    <div class="absolute top-3 left-3 z-20 bg-[#ff003c]/90 px-2 py-1 text-[10px] md:text-xs font-black tracking-widest text-white shadow-md flex items-center gap-1 rounded-sm backdrop-blur-sm border border-white/20">
-                        <span class="w-1.5 h-1.5 bg-white rounded-full blink"></span> 目標：四號避難所
-                    </div>
+                <div class="absolute top-3 left-3 z-20 bg-[#ff003c]/90 px-2 py-1 text-[10px] md:text-xs font-black tracking-widest text-white shadow-md flex items-center gap-1 rounded-sm backdrop-blur-sm border border-white/20">
+                    <span class="w-1.5 h-1.5 bg-white rounded-full blink"></span> 目標：四號避難所
+                </div>
 
-                    <div id="webcam-fallback" class="absolute inset-0 bg-[#0a0000] flex flex-col justify-center items-center text-[#ff003c] font-black z-0 hidden border-2 border-red-900/30">
-                        <div class="blink text-xl md:text-2xl mb-1 tracking-widest">訊號遺失</div>
-                        <div class="text-[10px] md:text-xs text-gray-500 tracking-widest">連線遭敵方攔截</div>
-                    </div>
+                <div id="webcam-fallback" class="absolute inset-0 bg-[#0a0000] flex flex-col justify-center items-center text-[#ff003c] font-black z-0 hidden border-2 border-red-900/30">
+                    <div class="blink text-xl md:text-2xl mb-1 tracking-widest">訊號遺失</div>
+                    <div class="text-[10px] md:text-xs text-gray-500 tracking-widest">連線遭敵方攔截</div>
+                </div>
 
-                    <video id="live-webcam" class="w-full h-full object-cover bg-zinc-950 transform -scale-x-100 filter contrast-125 saturate-50 sepia-[.3] relative z-10" autoplay muted playsinline></video>
-                    
-                    <!-- AI 追蹤框：優化位置與大小 -->
-                    <div class="ai-tracking-box">
-                        <div class="corner-tr"></div>
-                        <div class="corner-bl"></div>
-                        <!-- 文字移到框框上方，避免重疊 -->
-                        <div class="absolute -top-5 left-0 text-[8px] md:text-[10px] hud-alert-text font-mono-tech tracking-widest bg-black/60 px-1 whitespace-nowrap">
-                            生物掃描 // <span class="blink">分析中</span>
-                        </div>
-                    </div>
-
-                    <div class="absolute bottom-3 left-3 z-20 hud-alert-text font-mono-tech text-[10px] md:text-xs tracking-widest font-bold">
-                        位置：7G 區域<br>狀態：未知
+                <video id="live-webcam" class="w-full h-full object-cover bg-zinc-950 transform -scale-x-100 filter contrast-125 saturate-50 sepia-[.3] relative z-10" autoplay muted playsinline></video>
+                
+                <!-- AI 追蹤框：優化位置與大小 -->
+                <div class="ai-tracking-box">
+                    <div class="corner-tr"></div>
+                    <div class="corner-bl"></div>
+                    <!-- 文字移到框框上方，避免重疊 -->
+                    <div class="absolute -top-5 left-0 text-[8px] md:text-[10px] hud-alert-text font-mono-tech tracking-widest bg-black/60 px-1 whitespace-nowrap">
+                        生物掃描 // <span class="blink">分析中</span>
                     </div>
                 </div>
 
-                <!-- 終端機警報區 -->
-                <div class="flex-[1] min-h-0 glass-panel rounded-sm p-4 flex flex-col relative overflow-hidden border-t-4 border-[#ff003c] shadow-inner bg-gradient-to-b from-black to-[#1a0005]">
-                    <div class="radar-container hidden sm:block"><div class="radar-sweep"></div></div>
-                    
-                    <div class="text-[#ff003c] font-black text-sm md:text-lg mb-2 tracking-widest flex items-center gap-2 drop-shadow-md whitespace-nowrap">
-                        >> E.A.S. 系統覆寫
-                    </div>
-                    <!-- 打字機容器，加入 overflow-y-auto 防止文字超出 -->
-                    <div class="text-gray-300 text-xs md:text-sm leading-relaxed tracking-wider font-mono-tech flex-1 overflow-y-auto break-words pr-2">
-                        <span id="terminal-text" class="typing-cursor"></span>
-                    </div>
+                <div class="absolute bottom-3 left-3 z-20 hud-alert-text font-mono-tech text-[10px] md:text-xs tracking-widest font-bold bg-black/60 px-2 py-1 rounded">
+                    位置：7G 區域<br>狀態：未知
+                </div>
+
+                <!-- 數據流移至此處 -->
+                <div id="data-stream-1" class="absolute bottom-3 right-3 z-20 hud-text text-[10px] md:text-xs text-right whitespace-pre tracking-widest opacity-80 leading-relaxed bg-black/60 px-2 py-1 rounded">
+                    系統初始化...
+                </div>
+                
+                <div class="absolute top-3 right-3 z-20 font-mono-tech text-[10px] md:text-xs hud-alert-text tracking-widest bg-black/70 px-2 py-1 rounded-sm flex items-center gap-1 border border-red-900/50">
+                    <div class="w-2 h-2 bg-red-500 rounded-sm blink"></div> 直播連線
                 </div>
             </div>
 
-            <!-- 右側：主訊號 (交換後，現在佔據 30%，影片變小) -->
-            <!-- 使用 min-w-0 防止 flex 子元素撐破父元素 -->
-            <div class="flex-[3] min-w-0 relative glass-panel p-1 rounded-sm overflow-hidden flex flex-col shadow-[0_0_40px_rgba(0,0,0,0.9)] glitch-effect border border-gray-700">
+            <!-- 終端機警報區 -->
+            <div class="flex-[1] min-h-0 glass-panel rounded-sm p-4 flex flex-col relative overflow-hidden border-t-4 border-[#ff003c] shadow-inner bg-gradient-to-b from-black to-[#1a0005]">
+                <div class="radar-container hidden sm:block"><div class="radar-sweep"></div></div>
                 
-                <div class="absolute top-4 left-4 z-20 bg-black/80 px-3 py-1 text-[10px] md:text-xs font-bold tracking-widest text-white border border-gray-600 rounded-sm backdrop-blur-md">
-                    戰情發布中心
+                <div class="text-[#ff003c] font-black text-sm md:text-lg mb-2 tracking-widest flex items-center gap-2 drop-shadow-md whitespace-nowrap">
+                    >> E.A.S. 系統覆寫
                 </div>
-                
-                <video id="studio-video" class="w-full h-full object-cover bg-black" loop muted playsinline>
-                    <source src="前導.mp4" type="video/mp4">
-                    無訊號。
-                </video>
-
-                <!-- 極機密浮水印 (調整 md 尺寸為 4vw，適應縮小後的視窗) -->
-                <div class="absolute inset-0 flex justify-center items-center pointer-events-none z-10 opacity-[0.05] overflow-hidden">
-                    <span class="font-black transform -rotate-12 tracking-widest text-[12vw] md:text-[4vw] whitespace-nowrap">極機密</span>
-                </div>
-
-                <div class="absolute top-4 right-4 z-20 font-mono-tech text-[10px] md:text-xs hud-alert-text tracking-widest bg-black/70 px-2 py-1 rounded-sm flex items-center gap-1 border border-red-900/50">
-                    <div class="w-2 h-2 bg-red-500 rounded-sm blink"></div> 錄影 / 衛星
-                </div>
-                <div id="data-stream-1" class="absolute bottom-4 right-4 z-20 hud-text text-[10px] md:text-xs text-right whitespace-pre tracking-widest opacity-80 leading-relaxed">
-                    系統初始化...
+                <!-- 打字機容器，加入 overflow-y-auto 防止文字超出 -->
+                <div class="text-gray-300 text-xs md:text-sm leading-relaxed tracking-wider font-mono-tech flex-1 overflow-y-auto break-words pr-2">
+                    <span id="terminal-text" class="typing-cursor"></span>
                 </div>
             </div>
 
@@ -331,7 +310,6 @@
         const broadcastUI = document.getElementById('broadcast-ui');
         const clockEl = document.getElementById('clock');
         const liveWebcam = document.getElementById('live-webcam');
-        const studioVideo = document.getElementById('studio-video');
         const dataStream1 = document.getElementById('data-stream-1');
         const terminalText = document.getElementById('terminal-text');
 
@@ -399,7 +377,6 @@
                 document.querySelector('.ai-tracking-box').style.borderColor = 'rgba(100,100,100,0.5)';
             }
 
-            try { const playPromise = studioVideo.play(); if (playPromise !== undefined) playPromise.catch(()=>{}); } catch (e) {}
             try { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{}); } catch (e) {}
 
             startScreen.style.opacity = '0';
